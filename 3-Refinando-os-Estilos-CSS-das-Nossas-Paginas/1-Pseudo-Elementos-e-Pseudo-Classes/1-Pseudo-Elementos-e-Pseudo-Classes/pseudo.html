@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pseudo-elementos e Pseudo-classes — Exemplo Prático</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --accent: #3b82f6;
+      --ok: #22c55e;
+      --err: #ef4444;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px;
+      display: grid;
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .dropcap::first-letter {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent);
+      padding-right: 4px;
+    }
+
+    .dropcap::first-line {
+      font-weight: 600;
+    }
+
+    .custom-list {
+      padding-left: 20px;
+    }
+
+    .custom-list li::marker {
+      color: #14b8a6;
+      font-weight: 700;
+    }
+
+    .badge::before {
+      content: "★ ";
+      color: #f59e0b;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    input[type="email"],
+    input[type="number"] {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    input::placeholder { color: #94a3b8; }
+
+    input:valid:not(:placeholder-shown) { border-color: var(--ok); }
+    input:invalid:not(:placeholder-shown) { border-color: var(--err); }
+
+    .items-list {
+      display: grid;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .items-list li {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #0f172a;
+    }
+
+    .items-list li:nth-child(odd) {
+      border-left: 4px solid var(--accent);
+    }
+
+    /* :has() destacando o card quando o checkbox está marcado */
+    section:has(#destaque:checked) {
+      border-color: #22c55e;
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="badge">Pseudo-elementos e Pseudo-classes</h1>
+    <p>Selecione qualquer texto para testar <code>::selection</code> e interaja com os controles abaixo.</p>
+  </header>
+
+  <section>
+    <h2>1. <code>::first-letter</code>, <code>::first-line</code> e <code>::marker</code></h2>
+    <p class="dropcap">Este parágrafo demonstra como estilizar a primeira letra e a primeira linha usando pseudo-elementos CSS de forma simples e elegante.</p>
+    <ul class="custom-list">
+      <li>Marcador estilizado com <code>::marker</code></li>
+      <li>Decorador <code>::before</code> aplicado no título</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2. Validação e <code>:has()</code></h2>
+    <div class="form-grid">
+      <input type="email" placeholder="Digite um e-mail válido" required>
+      <input type="number" min="1" max="10" placeholder="Número de 1 a 10">
+      <label>
+        <input type="checkbox" id="destaque">
+        Marque para destacar este card via <code>section:has(#destaque:checked)</code>
+      </label>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Estruturais (<code>:nth-child(odd)</code>)</h2>
+    <ul class="items-list">
+      <li>Item 1 (ímpar)</li>
+      <li>Item 2 (par)</li>
+      <li>Item 3 (ímpar)</li>
+      <li>Item 4 (par)</li>
+    </ul>
+  </section>
+</body>
+</html>
