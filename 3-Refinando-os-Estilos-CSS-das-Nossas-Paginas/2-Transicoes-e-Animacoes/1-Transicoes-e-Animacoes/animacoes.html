@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transições e Animações CSS — Exemplo Prático</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 24px;
+      display: grid;
+      gap: 28px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    section {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 20px;
+      display: grid;
+      gap: 16px;
+    }
+
+    /* 1. Transição com pseudo-elemento */
+    .nav-link {
+      position: relative;
+      display: inline-block;
+      width: fit-content;
+      color: #38bdf8;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 1.1rem;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 3px;
+      background: #38bdf8;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    /* 2. Flip Card 3D */
+    .flip-scene {
+      width: 240px;
+      height: 140px;
+      perspective: 800px;
+    }
+
+    .flip-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .flip-scene:hover .flip-card {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      backface-visibility: hidden;
+    }
+
+    .flip-front {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+    }
+
+    .flip-back {
+      background: linear-gradient(135deg, #0d9488, #14b8a6);
+      transform: rotateY(180deg);
+    }
+
+    /* 3. Animações com @keyframes */
+    .anim-row {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .pulse-box {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      background: #f59e0b;
+      display: grid;
+      place-items: center;
+      color: #0f172a;
+      font-weight: 800;
+      animation: float 2.2s ease-in-out infinite alternate;
+    }
+
+    .pulse-box:hover {
+      animation-play-state: paused;
+    }
+
+    .spinner {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 6px solid #334155;
+      border-top-color: #38bdf8;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes float {
+      from { transform: translateY(0) rotate(-3deg); }
+      to   { transform: translateY(-12px) rotate(3deg); }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Transições e Animações CSS</h1>
+    <p>Passe o mouse nos elementos para testar transições, 3D e pausa de animação.</p>
+  </header>
+
+  <section>
+    <h2>1. Transição com <code>::after</code></h2>
+    <a href="#" class="nav-link">Passe o mouse para revelar o sublinhado</a>
+  </section>
+
+  <section>
+    <h2>2. Card 3D (<code>perspective</code> + <code>preserve-3d</code> + <code>backface-visibility</code>)</h2>
+    <div class="flip-scene">
+      <div class="flip-card">
+        <div class="flip-face flip-front">Frente (Hover)</div>
+        <div class="flip-face flip-back">Verso 3D!</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Animações com <code>@keyframes</code></h2>
+    <div class="anim-row">
+      <div class="pulse-box">CSS</div>
+      <div class="spinner" aria-label="Carregando"></div>
+    </div>
+  </section>
+</body>
+</html>
